@@ -1,6 +1,39 @@
 @TodoApi_HostAddress = http://localhost:5041
 
-GET {{TodoApi_HostAddress}}/weatherforecast/
+### Get all days
+GET {{TodoApi_HostAddress}}/api/days
 Accept: application/json
 
-###
+### Get all tasks
+GET {{TodoApi_HostAddress}}/api/tasks
+Accept: application/json
+
+### Get Monday's tasks
+GET {{TodoApi_HostAddress}}/api/tasks?dayId=1
+Accept: application/json
+
+### Get one task
+GET {{TodoApi_HostAddress}}/api/tasks/1
+Accept: application/json
+
+### Add a task
+POST {{TodoApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Buy milk",
+  "daysId": 2
+}
+
+### Edit a task (mark as done)
+PUT {{TodoApi_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Study C#",
+  "isDone": true,
+  "daysId": 1
+}
+
+### Delete a task
+DELETE {{TodoApi_HostAddress}}/api/tasks/4
