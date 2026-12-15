@@ -1,0 +1,438 @@
+/* ==========================================
+   1. STYLES GÉNÉRAUX
+========================================== */
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #191a17;
+    background: #292b31;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   2. CONTENEUR PRINCIPAL
+========================================== */
+
+.shell {
+    max-width: 1120px;
+    margin: 28px auto;
+    background: #fff8f2;
+    min-height: calc(100vh - 56px);
+    padding: 36px 44px;
+    box-shadow: 0 8px 30px #0002;
+}
+
+
+/* ==========================================
+   3. EN-TÊTE ET NAVIGATION
+========================================== */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #171915;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+}
+
+.brand {
+    font-size: clamp(27px, 5vw, 53px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.nav a {
+    font-size: 13px;
+    padding: 9px 12px;
+    border: 1px solid #1a1b18;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #191b17;
+    color: white;
+}
+
+
+/* ==========================================
+   4. TITRES ET TEXTES
+========================================== */
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+.intro {
+    max-width: 700px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   5. DISPOSITION DES COLONNES
+========================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 22px;
+}
+
+
+/* ==========================================
+   6. PANNEAUX
+========================================== */
+
+.panel {
+    border: 1px solid #8b8d87;
+    background: #fffaf6;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    background: #191b17;
+    color: #fff;
+    text-align: center;
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.panel-body {
+    padding: 16px;
+}
+
+
+/* ==========================================
+   7. FORMULAIRES
+========================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+}
+
+.field {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #92938d;
+    background: #fff;
+}
+
+.form-stack {
+    display: grid;
+    gap: 10px;
+}
+
+.form-stack label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* ==========================================
+   8. BOUTONS
+========================================== */
+
+.btn {
+    background: #191b17;
+    color: #fff;
+    border: 1px solid #191b17;
+    padding: 10px 14px;
+}
+
+.btn:hover {
+    background: #41443d;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #191b17;
+}
+
+.btn-small {
+    font-size: 12px;
+    padding: 6px 9px;
+}
+
+.btn-danger {
+    color: #9b2626;
+    border-color: #b96b6b;
+}
+
+.btn-danger:hover {
+    background: #9b2626;
+    color: white;
+}
+
+
+/* ==========================================
+   9. LISTE DES TÂCHES
+========================================== */
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #a4a5a0;
+    min-height: 49px;
+    padding: 8px 12px;
+}
+
+.task:last-child {
+    border-bottom: 0;
+}
+
+.task input[type=checkbox] {
+    width: 17px;
+    height: 17px;
+    accent-color: #20221e;
+    flex-shrink: 0;
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   10. STATUTS DES TÂCHES
+========================================== */
+
+/* Tâches accomplies */
+
+.task.completed .task-text {
+    text-decoration: line-through;
+    color: #75766f;
+}
+
+/* Tâches ignorées */
+
+.task.ignored .task-text {
+    color: #777;
+    text-decoration: line-through;
+}
+
+
+/* ==========================================
+   11. ACTIONS SUR LES TÂCHES
+========================================== */
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-end;
+}
+
+.badge {
+    font-size: 11px;
+    border: 1px solid #999;
+    padding: 3px 6px;
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 18px;
+    text-align: center;
+    color: #666;
+}
+
+
+/* ==========================================
+   12. STATISTIQUES
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.stat {
+    border: 1px solid #999;
+    text-align: center;
+    padding: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+}
+
+.stat span {
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   13. NOTES
+========================================== */
+
+.note {
+    width: 100%;
+    min-height: 135px;
+    resize: vertical;
+    border: 0;
+    background: transparent;
+    padding: 12px;
+    outline-offset: -3px;
+}
+
+
+/* ==========================================
+   14. TEXTES ET INDICATIONS
+========================================== */
+
+.section-heading {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #60615b;
+    line-height: 1.5;
+}
+
+.notice {
+    min-height: 20px;
+    font-size: 13px;
+    margin: 10px 0;
+    color: #35643b;
+}
+
+
+/* ==========================================
+   15. FILTRES ET PRIORITÉS
+========================================== */
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.priority-mark {
+    font-size: 12px;
+    color: #795300;
+}
+
+
+/* ==========================================
+   16. PIED DE PAGE
+========================================== */
+
+.footer {
+    font-size: 12px;
+    color: #777;
+    margin-top: 26px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   17. RESPONSIVE : TABLETTES
+========================================== */
+
+@media (max-width: 780px) {
+
+    .shell {
+        margin: 0;
+        padding: 20px 15px;
+        min-height: 100vh;
+    }
+
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task {
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        max-width: 160px;
+    }
+
+}
+
+
+/* ==========================================
+   18. RESPONSIVE : PETITS ÉCRANS
+========================================== */
+
+@media (max-width: 420px) {
+
+    .task {
+        flex-wrap: wrap;
+    }
+
+    .task-actions {
+        width: 100%;
+        max-width: none;
+        justify-content: flex-start;
+        padding-left: 27px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

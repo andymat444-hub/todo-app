@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Accueil | To-Do List</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <main class="shell">
+
+        <!-- EN-TÊTE ET NAVIGATION -->
+        <header class="site-header">
+
+            <a class="brand" href="index.html">TO-DO LIST</a>
+
+            <nav class="nav" aria-label="Navigation">
+
+                <a class="active" href="index.html">Accueil</a>
+                <a href="pages/all-tasks.html">Toutes</a>
+                <a href="pages/pending-tasks.html">En attente</a>
+                <a href="pages/completed-tasks.html">Accomplies</a>
+                <a href="pages/ignored-tasks.html">Ignorées</a>
+
+            </nav>
+
+        </header>
+
+
+        <!-- SECTION DE PRÉSENTATION -->
+        <section class="hero">
+
+            <h1>Organise tes tâches simplement.</h1>
+
+            <p class="intro">
+                Ajoute une tâche, classe-la parmi tes priorités,
+                coche-la quand elle est terminée ou marque-la comme ignorée.
+                Les changements sont sauvegardés dans ce navigateur.
+                Le « rappel » est un pense-bête visuel,
+                sans alarme ni horaire.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIQUES DES TÂCHES -->
+        <section class="stats" aria-label="Statistiques">
+
+            <div class="stat">
+                <strong data-count="all">0</strong>
+                <span>Toutes</span>
+            </div>
+
+            <div class="stat">
+                <strong data-count="pending">0</strong>
+                <span>En attente</span>
+            </div>
+
+            <div class="stat">
+                <strong data-count="completed">0</strong>
+                <span>Accomplies</span>
+            </div>
+
+            <div class="stat">
+                <strong data-count="ignored">0</strong>
+                <span>Ignorées</span>
+            </div>
+
+        </section>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <div class="layout">
+
+            <!-- COLONNE GAUCHE -->
+            <div>
+
+                <!-- FORMULAIRE D'AJOUT -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        Nouvelle tâche
+                    </div>
+
+                    <div class="panel-body">
+
+                        <form id="task-form" class="form-stack">
+
+                            <input
+                                class="field"
+                                name="title"
+                                maxlength="180"
+                                placeholder="Ex. : Réviser JavaScript"
+                                required
+                                aria-label="Nom de la tâche"
+                            >
+
+                            <label>
+                                <input type="checkbox" name="priority">
+                                Priorité importante
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="reminder">
+                                Ajouter aux rappels visuels
+                            </label>
+
+                            <button class="btn" type="submit">
+                                Ajouter la tâche
+                            </button>
+
+                        </form>
+
+                        <p
+                            class="notice"
+                            id="notice"
+                            role="status">
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LISTE DES TÂCHES -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        Task list
+                    </div>
+
+                    <ul
+                        class="task-list"
+                        data-task-list="pending">
+                    </ul>
+
+                </section>
+
+            </div>
+
+
+            <!-- COLONNE DROITE -->
+            <div>
+
+                <!-- TÂCHES PRIORITAIRES -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        Top priorities
+                    </div>
+
+                    <ul
+                        class="task-list"
+                        data-task-list="priority">
+                    </ul>
+
+                </section>
+
+
+                <!-- RAPPELS -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        Reminder
+                    </div>
+
+                    <ul
+                        class="task-list"
+                        data-task-list="reminder">
+                    </ul>
+
+                </section>
+
+
+                <!-- NOTES -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        Notes
+                    </div>
+
+                    <textarea
+                        id="note"
+                        class="note"
+                        placeholder="Écris tes notes ici..."
+                        aria-label="Notes personnelles">
+                    </textarea>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- PIED DE PAGE -->
+        <footer class="footer">
+            To-Do List • HTML, CSS et JavaScript
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

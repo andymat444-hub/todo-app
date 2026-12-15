@@ -1,0 +1,18 @@
+/* SECTION D'ACCUEIL */
+.hero {
+    margin-bottom: 22px;
+}
+
+/* TITRE PRINCIPAL */
+.hero h1 {
+    font-size: clamp(25px, 4vw, 42px);
+    margin-bottom: 8px;
+}
+
+/* LIENS RAPIDES */
+.quick-links {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
