@@ -98,13 +98,21 @@ export function renderList(element, filter = 'all') {
             'Marquer comme accomplie : ' + task.title
         );
 
-        check.addEventListener('change', () => {
+        check.addEventListener('change', async () => {
 
-            updateTask(task.id, {
-                status: check.checked
-                    ? STATUS.COMPLETED
-                    : STATUS.PENDING
-            });
+            try {
+
+                await updateTask(task.id, {
+                    status: check.checked
+                        ? STATUS.COMPLETED
+                        : STATUS.PENDING
+                });
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
 
             refresh();
 
@@ -200,7 +208,7 @@ export function refresh() {
 
 export function setupTaskActions() {
 
-    document.addEventListener('click', e => {
+    document.addEventListener('click', async e => {
 
         const b = e.target.closest('button[data-action]');
 
@@ -216,77 +224,85 @@ export function setupTaskActions() {
             return;
         }
 
-        switch (b.dataset.action) {
+        try {
 
-            case 'edit': {
+            switch (b.dataset.action) {
 
-                const title = prompt(
-                    'Modifier la tâche :',
-                    task.title
-                );
+                case 'edit': {
 
-                if (title === null) {
-                    return;
+                    const title = prompt(
+                        'Modifier la tâche :',
+                        task.title
+                    );
+
+                    if (title === null) {
+                        return;
+                    }
+
+                    if (!title.trim()) {
+
+                        alert('Le titre ne peut pas être vide.');
+
+                        return;
+                    }
+
+                    await updateTask(id, { title });
+
+                    break;
                 }
 
-                if (!title.trim()) {
 
-                    alert('Le titre ne peut pas être vide.');
+                case 'priority':
 
-                    return;
-                }
+                    await updateTask(id, {
+                        priority: !task.priority
+                    });
 
-                updateTask(id, { title });
+                    break;
 
-                break;
+
+                case 'reminder':
+
+                    await updateTask(id, {
+                        reminder: !task.reminder
+                    });
+
+                    break;
+
+
+                case 'ignore':
+
+                    await updateTask(id, {
+                        status: STATUS.IGNORED
+                    });
+
+                    break;
+
+
+                case 'restore':
+
+                    await updateTask(id, {
+                        status: STATUS.PENDING
+                    });
+
+                    break;
+
+
+                case 'delete':
+
+                    if (!confirm('Supprimer cette tâche ?')) {
+                        return;
+                    }
+
+                    await deleteTask(id);
+
+                    break;
             }
 
+        } catch (err) {
 
-            case 'priority':
+            alert(err.message);
 
-                updateTask(id, {
-                    priority: !task.priority
-                });
-
-                break;
-
-
-            case 'reminder':
-
-                updateTask(id, {
-                    reminder: !task.reminder
-                });
-
-                break;
-
-
-            case 'ignore':
-
-                updateTask(id, {
-                    status: STATUS.IGNORED
-                });
-
-                break;
-
-
-            case 'restore':
-
-                updateTask(id, {
-                    status: STATUS.PENDING
-                });
-
-                break;
-
-
-            case 'delete':
-
-                if (!confirm('Supprimer cette tâche ?')) {
-                    return;
-                }
-
-                deleteTask(id);
-
-                break;
         }
 
         refresh();

@@ -22,10 +22,12 @@ CREATE TABLE Days (
 CREATE TABLE Task (
     TaskID INT AUTO_INCREMENT PRIMARY KEY,
     Title VARCHAR(300) NOT NULL,
-    Is_Done BOOLEAN NOT NULL DEFAULT FALSE,
+    Priority BOOLEAN NOT NULL DEFAULT FALSE,
+    Reminder BOOLEAN NOT NULL DEFAULT FALSE,
+    Status VARCHAR(20) NOT NULL DEFAULT 'pending',
     Created_At DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UserID INT NOT NULL,
-    DaysID INT NOT NULL,
+    DaysID INT NULL,
     FOREIGN KEY (UserID) REFERENCES Users(UserID),
     FOREIGN KEY (DaysID) REFERENCES Days(DaysID)
 );
@@ -40,7 +42,7 @@ INSERT INTO Users (FirstName, LastName, PhoneNumber, Email, Password_hash)
 VALUES ('Test', 'User', '0000000000', 'test@test.com', 'temporary');
 
 -- Example tasks
-INSERT INTO Task (Title, UserID, DaysID) VALUES
-('Study C#', 1, 1),
-('Gym', 1, 1),
-('Meet my friend for the project', 1, 3);
+INSERT INTO Task (Title, Priority, Reminder, Status, UserID, DaysID) VALUES
+('Study C#', TRUE, FALSE, 'pending', 1, 1),
+('Gym', FALSE, TRUE, 'pending', 1, 1),
+('Meet my friend for the project', FALSE, FALSE, 'completed', 1, 3);

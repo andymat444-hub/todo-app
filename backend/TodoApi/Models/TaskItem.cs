@@ -12,8 +12,12 @@ public class TaskItem
     [Required, MaxLength(300)]
     public string Title { get; set; } = "";
 
-    [Column("Is_Done")]
-    public bool IsDone { get; set; }
+    public bool Priority { get; set; }
+
+    public bool Reminder { get; set; }
+
+    [Required, MaxLength(20)]
+    public string Status { get; set; } = "pending";
 
     [Column("Created_At")]
     public DateTime CreatedAt { get; set; }
@@ -22,5 +26,5 @@ public class TaskItem
     public int UserId { get; set; }
 
     [Column("DaysID")]
-    public int DaysId { get; set; }
+    public int? DaysId { get; set; }
 }

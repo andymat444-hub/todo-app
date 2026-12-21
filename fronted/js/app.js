@@ -2,8 +2,8 @@
    1. IMPORTATION DES FONCTIONS
 ========================================== */
 
-// Importation de la fonction permettant d'ajouter une tâche
-import { addTask } from './tasks.js';
+// Importation des fonctions permettant d'ajouter et de charger les tâches
+import { addTask, loadTasks } from './tasks.js';
 
 // Importation des fonctions de gestion des notes
 import { getNote, saveNote } from './storage.js';
@@ -19,8 +19,27 @@ import { refresh, setupTaskActions } from './ui.js';
 // Initialisation des actions sur les tâches
 setupTaskActions();
 
-// Actualisation de l'affichage
-refresh();
+// Charge les tâches depuis l'API, puis actualise l'affichage
+async function init() {
+
+    try {
+
+        await loadTasks();
+
+    } catch (err) {
+
+        const notice = document.querySelector('#notice');
+
+        if (notice) {
+            notice.textContent = "Impossible de joindre l'API. Vérifie qu'elle est lancée.";
+        }
+
+    }
+
+    refresh();
+}
+
+init();
 
 
 /* ==========================================
@@ -38,7 +57,7 @@ const form = document.querySelector('#task-form');
 if (form) {
 
     // Écouter l'événement de soumission du formulaire
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
 
         // Empêcher le rechargement automatique de la page
         e.preventDefault();
@@ -53,7 +72,7 @@ if (form) {
         const notice = document.querySelector('#notice');
 
         try {
-            addTask(title, priority, reminder);
+            await addTask(title, priority, reminder);
             form.reset();
 
             notice.textContent = 'Tâche ajoutée !';
@@ -69,6 +88,9 @@ if (form) {
 }
 
 
+/* ==========================================
+   5. NOTE (reste enregistrée dans le navigateur)
+========================================== */
 
 const note = document.querySelector('#note');
 
@@ -82,5 +104,3 @@ if (note) {
     });
 
 }
-
-window.addEventListener('storage', refresh);

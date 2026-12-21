@@ -1,4 +1,4 @@
-import { getTasks, saveTasks } from './storage.js';
+const API = 'http://localhost:5041/api';
 
 export const STATUS = {
     PENDING: 'pending',
@@ -6,11 +6,57 @@ export const STATUS = {
     IGNORED: 'ignored'
 };
 
-export function allTasks() {
-    return getTasks();
+// The notebook: a copy of the tasks that are in the database.
+let cache = [];
+
+// Sends a request to the API and returns the answer (if there is one).
+async function callApi(path, method = 'GET', body = null) {
+
+    const options = {
+        method,
+        headers: { 'Content-Type': 'application/json' }
+    };
+
+    if (body !== null) {
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(API + path, options);
+
+    if (!response.ok) {
+        throw new Error("Erreur de l'API (code " + response.status + ').');
+    }
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    return response.json();
 }
 
-export function addTask(title, priority = false, reminder = false) {
+// Converts a task from the API into the shape the rest of the app uses.
+function fromApi(t) {
+    return {
+        id: String(t.taskId),
+        title: t.title,
+        priority: t.priority,
+        reminder: t.reminder,
+        status: t.status,
+        daysId: t.daysId
+    };
+}
+
+// Loads all the tasks from the API into the notebook.
+export async function loadTasks() {
+    const data = await callApi('/tasks');
+    cache = data.map(fromApi);
+}
+
+export function allTasks() {
+    return cache;
+}
+
+export async function addTask(title, priority = false, reminder = false) {
 
     title = title.trim();
 
@@ -18,32 +64,25 @@ export function addTask(title, priority = false, reminder = false) {
         throw new Error('Saisis une tâche.');
     }
 
-    const tasks = getTasks();
-
-    const task = {
-        id: crypto.randomUUID(),
+    await callApi('/tasks', 'POST', {
         title,
         priority: Boolean(priority),
         reminder: Boolean(reminder),
         status: STATUS.PENDING
-    };
+    });
 
-    tasks.unshift(task);
-
-    saveTasks(tasks);
-
-    return task;
+    await loadTasks();
 }
 
-export function updateTask(id, changes) {
+export async function updateTask(id, changes) {
 
-    const tasks = getTasks();
-
-    const task = tasks.find(t => t.id === id);
+    const task = cache.find(t => t.id === id);
 
     if (!task) {
         return false;
     }
+
+    const updated = { ...task };
 
     if (typeof changes.title === 'string') {
 
@@ -53,49 +92,55 @@ export function updateTask(id, changes) {
             throw new Error('Le titre ne peut pas être vide.');
         }
 
-        task.title = title;
+        updated.title = title;
     }
 
     if (typeof changes.priority === 'boolean') {
-        task.priority = changes.priority;
+        updated.priority = changes.priority;
     }
 
     if (typeof changes.reminder === 'boolean') {
-        task.reminder = changes.reminder;
+        updated.reminder = changes.reminder;
     }
 
     if (Object.values(STATUS).includes(changes.status)) {
-        task.status = changes.status;
+        updated.status = changes.status;
     }
 
-    saveTasks(tasks);
+    await callApi('/tasks/' + id, 'PUT', {
+        title: updated.title,
+        priority: updated.priority,
+        reminder: updated.reminder,
+        status: updated.status,
+        daysId: updated.daysId
+    });
+
+    await loadTasks();
 
     return true;
 }
 
-export function deleteTask(id) {
+export async function deleteTask(id) {
 
-    const tasks = getTasks();
+    await callApi('/tasks/' + id, 'DELETE');
 
-    saveTasks(tasks.filter(t => t.id !== id));
+    await loadTasks();
 }
 
 export function stats() {
 
-    const tasks = getTasks();
-
     return {
-        all: tasks.length,
+        all: cache.length,
 
-        pending: tasks.filter(
+        pending: cache.filter(
             t => t.status === STATUS.PENDING
         ).length,
 
-        completed: tasks.filter(
+        completed: cache.filter(
             t => t.status === STATUS.COMPLETED
         ).length,
 
-        ignored: tasks.filter(
+        ignored: cache.filter(
             t => t.status === STATUS.IGNORED
         ).length
     };
